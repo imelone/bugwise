@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bugwise
 
-## Getting Started
+**AI-powered bug reporting and triage platform for QA teams.**
 
-First, run the development server:
+Bugwise helps QA teams report, organize and triage bugs faster. AI classifies new reports by severity and area, flags likely duplicates with semantic search, and summarizes long reports. Bugs can be linked to automated Playwright test runs.
+
+> 🚧 **Status:** early development. See the [roadmap](#roadmap) for what's built and what's next.
+
+## Roadmap
+
+- [x] Project setup: Next.js App Router, strict TypeScript, ESLint, Tailwind CSS
+- [ ] Bug reporting: create, edit, list, filter and search bugs
+- [ ] Persistence with PostgreSQL
+- [ ] Authentication and team roles
+- [ ] AI triage: severity and area classification, report summaries
+- [ ] Duplicate detection with semantic search (embeddings)
+- [ ] Playwright test-run integration
+- [ ] End-to-end test suite and CI pipeline
+
+## Tech stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | Next.js 16 (App Router), React 19, Tailwind CSS 4 |
+| Language | TypeScript (strict) |
+| Backend | Next.js Server Actions & Route Handlers, Node.js service *(planned)* |
+| Database | PostgreSQL *(planned)* |
+| AI | Claude API *(planned)* |
+| Testing | Vitest, Playwright *(planned)* |
+| CI | GitHub Actions *(planned)* |
+
+## Getting started
+
+**Prerequisites:** Node.js 20+ and npm.
 
 ```bash
+git clone https://github.com/imelone/bugwise.git
+cd bugwise
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Description |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm run build` | Create a production build |
+| `npm start` | Serve the production build |
+| `npm run lint` | Run ESLint |
+| `npm run typecheck` | Type-check with `tsc --noEmit` |
 
-## Learn More
+## Conventions
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Commits follow [Conventional Commits](https://www.conventionalcommits.org/).
+- Imports use the `@/` alias, which maps to `src/`.
