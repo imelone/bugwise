@@ -1,0 +1,24 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Severity {
+  low
+  medium
+  high
+  critical
+}
+
+model Bug {
+  id          String   @id @default(uuid())
+  title       String
+  description String
+  steps       String
+  severity    Severity
+  createdAt   DateTime @default(now())
+}

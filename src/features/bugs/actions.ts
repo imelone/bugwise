@@ -1,5 +1,5 @@
 "use server";
-
+import { prisma } from "@/lib/prisma";
 import { z } from "zod";
 import { bugReportSchema, type ReportBugState } from "./bug-report";
 
@@ -29,6 +29,6 @@ export async function reportBug(
     };
   }
 
-  // TODO: persist the report once the database is in place.
+ await prisma.bug.create({ data: { title: result.data.title ,description:result.data.description, steps: result.data.steps, severity:result.data.severity} });
   return { status: "success", report: result.data };
 }

@@ -98,7 +98,7 @@ export function ReportBugForm() {
 
       <p role="status">
         {state.status === "success" &&
-          `"${state.report.title}" is valid. Saving reports is not available yet.`}
+          `"${state.report.title}" is valid. report was succesfully saved.`}
       </p>
     </form>
   );
