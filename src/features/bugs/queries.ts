@@ -6,3 +6,6 @@ export function getBugs() {
     orderBy: { createdAt: "desc" },
   });
 }
+export function getBug(id: string) {
+  return prisma.bug.findUnique({ where: { id } });
+}
